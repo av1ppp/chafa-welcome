@@ -80,7 +80,7 @@ func Collect(conf *config.Config) (*SystemInfo, error) {
 		return nil, fmt.Errorf("failed to collect memory: %s", err.Error())
 	}
 
-	if info.LocalIP, err = collectIfInclude(conf.Body.LocalIP.Include, conf, collectLocalIP); err != nil {
+	if info.LocalIP, err = collectIfInclude(conf.Body.LocalIP.Include, conf, collectLocalIp); err != nil {
 		return nil, fmt.Errorf("failed to collect local ip: %s", err.Error())
 	}
 
@@ -107,11 +107,18 @@ func (self *SystemInfo) String() string {
 	builder.WriteString(colorAt.Sprint(self.HeaderAt))
 	builder.WriteString(colorHostname.Sprint(self.HeaderHostname) + "\n")
 	builder.WriteString(colorUnderline.Sprint(self.HeaderUnderline) + "\n")
+	// builder.WriteString((self.HeaderUsername))
+	// builder.WriteString((self.HeaderAt))
+	// builder.WriteString((self.HeaderHostname) + "\n")
+	// builder.WriteString((self.HeaderUnderline) + "\n")
 
 	for _, row := range self.getBody() {
 		builder.WriteString(colorKey.Sprint(row[0]))
 		builder.WriteString(colorSeparator.Sprint(":") + row[1])
 		builder.WriteString(colorValue.Sprint(row[2]) + "\n")
+		// builder.WriteString(row[0])
+		// builder.WriteString(":" + row[1])
+		// builder.WriteString(row[2] + "\n")
 	}
 
 	str := builder.String()
